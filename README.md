@@ -1,7 +1,9 @@
-# lambdas-tutorial
-A structured guide to mastering Java Lambdas, Streams, and functional programming features. Includes detailed explanations, examples, and best practices for efficient, modern Java development.
+# Java 8 lambdas and streams: training notes
 
-Sections
+Notes written while preparing training material. They cover Java 8 features only.
+
+## Sections
+
    - [01. Introduction](01-introduction/README.md)
    - [02. Lambda Syntax](02-lambda-syntax/README.md)
    - [03. Function Interface](03-function-interface/README.md)
