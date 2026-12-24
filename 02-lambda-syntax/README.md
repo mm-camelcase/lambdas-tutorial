@@ -1,8 +1,8 @@
-## Some Remarks on synthax
+## Some remarks on syntax
 - One can put modifiers on the parameters of a lambda expression
 	- The final keyword
 	- Annotations 
-- It is not possible to specify the returned type of a lambda expression (i.e. cannot cast it)
+- It is not possible to declare the return type of a lambda expression. The compiler infers it from the target type
 - We can also omit the types of the parameters, this code
 
 ```java

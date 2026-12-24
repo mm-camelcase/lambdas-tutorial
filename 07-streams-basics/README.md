@@ -25,7 +25,7 @@ Some examples...
 Person p1 = new Person("Alice", 23);
 Person p2 = new Person("Brian", 56);
 
-List<Person> people = new ArrayList(Arrays.asList(p1, p2));
+List<Person> people = new ArrayList<>(Arrays.asList(p1, p2));
 Stream<Person> stream = people.stream();
 
 stream.forEach(System.out::println);
@@ -138,7 +138,7 @@ persons.stream()
 ```java
 persons.stream()
 	.map(p -> p.getAge())
-	.peek(System.out::println) // !!! DOES NOT COMPILE !!!
+	.peek(System.out::println)
 	.filter(age -> age > 20)
 	.forEach(System.out::println);
 ```
@@ -164,8 +164,8 @@ persons.stream()
 - A terminal operation must be called to trigger the processing of a Stream
 - No terminal operation = no data is ever processed
 
-Check javadoc
-Rule of thumb..
+Check the Javadoc.
+Rule of thumb:
 - A call that returns a Stream is an intermediate call
 - A call that returns something else, or void is a terminal call that triggers the processing
 
@@ -220,10 +220,10 @@ Returns true if no element matches the predicate
 
 **Find Reductions**
 
-- There are two types of find reduction: findAll() and findAny()
+- There are two types of find reduction: `findFirst()` and `findAny()`
 - They might have nothing to return:
 	- If the stream is empty
-	- Or if there is no value that matches the predicate
+	- Or if an earlier `filter()` removed every value
 
 - So they both return an Optional, that can be empty
 
@@ -234,7 +234,8 @@ Returns true if no element matches the predicate
 List<Person> people = ...;
 Optional<Person> opt =
 people.stream()
-	.findFirst(p -> p.getAge() > 20);
+	.filter(p -> p.getAge() > 20)
+	.findFirst();
 ```
 
 Returns the first person, if any, wrapped in an Optional
@@ -246,7 +247,8 @@ Returns the first person, if any, wrapped in an Optional
 List<Person> people = ...;
 Optional<Person> opt =
 people.stream()
-	.findAny(p -> p.getAge() > 20);
+	.filter(p -> p.getAge() > 20)
+	.findAny();
 ```
 
 Returns any person, if it exists, wrapped in an Optional
@@ -265,29 +267,39 @@ Returns any person, if it exists, wrapped in an Optional
 List<Person> people = ...;
 int sumOfAges =
 people.stream()
-	.reduce(0, (p1, p2) -> p1.getAge() + p2.getAge());
+	.map(p -> p.getAge())
+	.reduce(0, (age1, age2) -> age1 + age2);
 ```
 
 An identity element is provided, so the result is an int
 
-2) If identity is provided then return type is an Optional
+2) If identity is not provided then return type is an Optional
 
 ```java
 List<Person> people = ...;
 Optional<Integer> opt =
 people.stream()
-	.reduce((p1, p2) -> Integer.max(p1.getAge() + p2.getAge()));
+	.map(p -> p.getAge())
+	.reduce(Integer::max);
 ```
 
 3) parallel operations
 
+The three argument form also takes a combiner, which merges the partial results of a parallel stream
+
+```java
+List<Person> people = ...;
+int sumOfAges =
+people.parallelStream()
+	.reduce(0, (sum, p) -> sum + p.getAge(), Integer::sum);
+```
+
+Do not use `reduce` to fill a list. It expects each step to return a new value, not to change the identity object. Use `collect` instead
+
 ```java
 List<Person> people = ...;
 List<Integer> ages =
-people.stream()
-.reduce(
-	new ArrayList<Integer>(), 
-	(list, p) -> { list.add(p.getAge()) ; return list ;}, 
-	(list1, list2) -> { list1.addAll(list2) ; return list1 ; }
-);
+people.parallelStream()
+	.map(p -> p.getAge())
+	.collect(Collectors.toList());
 ```

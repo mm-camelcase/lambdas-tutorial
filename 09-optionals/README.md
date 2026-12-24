@@ -19,8 +19,8 @@ if (opt.isPresent()) {
 
 ```java
 Optional<Person> opt = ...;
-Person p1 = opt.orElse(Person.getDefault());			// creates the default and return if required
-Person p2 = opt.orElseGet(() -> Person.getDefault());	// only create and return default if required (does not create instance unnecessarily)Java 8 what is an interface
+Person p1 = opt.orElse(Person.getDefault());			// the default is always created, even if not used
+Person p2 = opt.orElseGet(() -> Person.getDefault());	// only create and return default if required (does not create an instance unnecessarily)
 
 ```
 
@@ -46,15 +46,15 @@ Optional<String> couldBeEmpty = Optional.ofNullable(s);	// if s is null then ...
 It has extra methods that allow it to integrate well with streams (they are similar methods to streams api)
 
 ```java
-public Optional<U> map(Function<T, U> mapper); 		// Returns an empty optional if `this` is empty
-public Optional<T> filter(Predicate<T> filter);		// Returns an empty optional if `this` is empty
-public void ifPresent(Consumer<T> consumer);		// Does nothing if `this` is empty
+public <U> Optional<U> map(Function<? super T, ? extends U> mapper); 	// Returns an empty optional if `this` is empty
+public Optional<T> filter(Predicate<? super T> predicate);			// Returns an empty optional if `this` is empty
+public void ifPresent(Consumer<? super T> consumer);				// Does nothing if `this` is empty
 ```
 
 Also has a `flatMap()` method (like `Stream`)
 
 ```java
-Optional<U> flatMap(Function<T, Optional<U>> flatMapper);
+public <U> Optional<U> flatMap(Function<? super T, Optional<U>> mapper);
 ```
 
 - It takes the content of the optional
@@ -62,7 +62,7 @@ Optional<U> flatMap(Function<T, Optional<U>> flatMapper);
 - And then returns a wrapping optional that can be empty
 
 
-**Example using Streams ans Optionals ...No nulls, no exceptions, parallel computations**
+**Example using Streams and Optionals ...No nulls, no exceptions, parallel computations**
 
 - Take a stream of doubles, calculate the inverse, then the square root
 
@@ -101,7 +101,7 @@ ThreadLocalRandom.current()
 	   );
 ```
 
-- Works but, looks shit because of `forEach` and `ifPresent` nested checks
+- Works, but is hard to read because of `forEach` and `ifPresent` nested checks
 - Also, cannot use parallel, e.g.
 
 ```java
@@ -113,17 +113,17 @@ ThreadLocalRandom.current()
 			   ...
 ```
 
-Because we would have e.g. 8 threads (num cores in cpu) trying to write to ArrayList declared outside - race condition - indexoutofbounds exception
+Because we would have e.g. 8 threads (num cores in cpu) trying to write to ArrayList declared outside - race condition, so elements can be lost or an `ArrayIndexOutOfBoundsException` thrown
 
 
-- Correct methods uses `flatMap` on Stream api and `Optional` class
+- The correct approach uses `flatMap` on Stream api and `Optional` class
 - Create a Function that returns a `Stream<Double>`
 
 ```java
 Function<Double, Stream<Double>> invSqrt = 
 d -> NewMath.inv(d)                        	// Optional<Double>
-	.flatMap(d -> NewMath.sqrt(d)) 			// Optional<Double>
-	.map(d -> Stream.of(d)) 				// Optional<Stream<Double>>
+	.flatMap(x -> NewMath.sqrt(x)) 			// Optional<Double>
+	.map(y -> Stream.of(y)) 				// Optional<Stream<Double>>
 	.orElseGet(() -> Stream.empty()) ; 		// Stream<Double>
 ```
 

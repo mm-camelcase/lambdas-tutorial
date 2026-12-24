@@ -7,7 +7,7 @@
 	
 - We can build our own bespoke stream processor using the Spliterator pattern
 
--Example: We want to construct people object from a text file that looks like this...
+- Example: We want to construct people object from a text file that looks like this...
 
 ```
 Alice
@@ -30,7 +30,7 @@ Francisco
 Mexico
 ```
 
-- The standard file stream will just return 1 line <String> at a time.
+- The standard file stream will just return 1 line (a `String`) at a time.
 	- What if we want to update it to return a person object each iteration...
 	
 ```java
@@ -49,18 +49,57 @@ try (Stream<String> lines = Files.lines(path);) {
 }
 ```
 
-- We can grab a Stream, wrap it (i.e. create a Spliterator interface implementation and hold a ref to origial inside),  and change the behaviour to
+- We can grab a Stream, wrap it (i.e. create a Spliterator interface implementation and hold a ref to the original inside),  and change the behaviour to
 	- iterate 3 lines at a time
 	- return `Person()` objects
-	- see code for `PersonSpliterator` impl
-	
+
+```java
+public class PersonSpliterator implements Spliterator<Person> {
+
+	private final Spliterator<String> lines;
+	private String name;
+	private String age;
+	private String city;
+
+	public PersonSpliterator(Spliterator<String> lines) {
+		this.lines = lines;
+	}
+
+	@Override
+	public boolean tryAdvance(Consumer<? super Person> action) {
+		if (lines.tryAdvance(line -> name = line)
+				&& lines.tryAdvance(line -> age = line)
+				&& lines.tryAdvance(line -> city = line)) {
+			action.accept(new Person(name, Integer.parseInt(age), city));
+			return true;
+		}
+		return false;
+	}
+
+	@Override
+	public Spliterator<Person> trySplit() {
+		return null; // no parallel splitting
+	}
+
+	@Override
+	public long estimateSize() {
+		return lines.estimateSize() / 3;
+	}
+
+	@Override
+	public int characteristics() {
+		return lines.characteristics() & ORDERED;
+	}
+}
+```
+
 
 ## File Concatenation Example
 
 - Using `Stream.of` (`Stream.concat` can only take 2 params)
 - `Stream.of` returns a Stream of Streams
-- flatmap can unwrap it easily 
-	- first case unrwap streams containing 4 other streams
+- flatMap can unwrap it easily 
+	- first case unwrap streams containing 4 other streams
 	- second case unwrap stream of strings into words
 
 ```java
@@ -99,7 +138,7 @@ System.out.println("# words :" + streamOfWords.count());
 
 ## Stream State
 
-- Remember a stream doesnt store  data
+- Remember a stream doesn't store data
 	- but it does have state called 'characteristics' as an encoded bit word
 	
 ```java
@@ -116,8 +155,8 @@ etc.
 // HashSet
 HashSet<Person> people = ... ;
 people.stream()
-	.distinct() // no processing is triggered
-	.sorted() 	// quicksort is triggered
+	.distinct() // a Set source is already DISTINCT, so this step can be skipped
+	.sorted(Comparator.comparing(Person::getName)) // not SORTED, so this sorts when forEach runs
 	.forEach(System.out::println);
 ```
 
@@ -131,7 +170,7 @@ List<Person> people = ... ;
 people.stream()                            
 	.map(person -> person.getAge()) // Stream<Integer>
 	.filter(age -> age > 20)
-	.average();					// no method for this on Stream<T>
+	.average();					// does not compile: Stream<T> has no average()
 ```
 
 
@@ -147,7 +186,7 @@ people.stream()                            // average
 	.average();
 ```
 
-but above mapToInt will do auto un boxing for each element so slow
+but here `map` boxes each age into an `Integer` and `mapToInt` unboxes it again
 
 ```java
 // average of the ages of the people from our list
@@ -159,12 +198,12 @@ people.stream()                            // average
 	.average();
 ```
 
-this is much faster
+this avoids the boxing and unboxing
 
 
 What Is a Stream of Numbers?
 - Streams of numbers are there to avoid the cost of boxing / unboxing
-- Three types: IntStream, LongStreamand DoubleStream
+- Three types: IntStream, LongStream and DoubleStream
 - The patterns to build them are simple:
 
 ```java
@@ -173,7 +212,7 @@ LongStream streamOfLongs = LongStream.of(1L, 2L, 3L);
 ```
 
 ```java
-// convert from a Stream<Integer>
+// convert from a Stream<Person>
 IntStream streamOfInts = people.stream().mapToInt(Person::getAge);
 ```
 
@@ -190,7 +229,7 @@ Stream<Long> boxedStream = LongStream.of(1L, 2L, 3L).mapToObj(l -> l);
 - Stream of numbers have special methods, not on Stream<T>
 
 ```java
-// on IntStream
+// on IntStream (a stream can be used once, so each call needs a new one)
 int sum = intStream.sum();
 OptionalInt min = intStream.min();
 OptionalInt max = intStream.max();
@@ -199,5 +238,3 @@ IntSummaryStatistics stats = intStream.summaryStatistics();
 ```
 
 - Summary statistics compute sum, min, max, count and average in one pass
-
-## TODO: Parallel Stream Processing 

@@ -9,8 +9,8 @@
 - It is a terminal operation, that triggers the computation of the Stream
 
 
-Example - Lets collect a stram of strings in a list
-	- we saw already - dont do this...
+Example - Lets collect a stream of strings in a list
+	- we saw already, don't do this...
 
 ```java
 List<String> peopleNames = ... ;
@@ -31,14 +31,14 @@ peopleNames.stream().parallel()		// parallel fine if required
 	.collect(Collectors.toList()) ;
 ```
 
-- This step is called mutable collection
+- This step is called mutable reduction
 - Just because it collects the data in a mutable container
 
 
 ### The Collectors Class
 
 - The JDK provides a factory class: Collectors
-- Collecting data is about gathering data in a mutable (changable) container
+- Collecting data is about gathering data in a mutable (changeable) container
 	- A String (concatenation)
 	- A Collection (adding)
 	- A HashMap (grouping by a criteria)
@@ -84,7 +84,7 @@ String names =
 	.map(p -> p.getName())
 	.collect(Collectors.joining(", ")) ;
 	
-prints: Barbara, Charles, Sharon, Peter
+// prints: Barbara, Charles, Sharon, Peter
 ```
 
 **Collecting in a Set**
@@ -106,12 +106,12 @@ List<Person> people = ... ;
 TreeSet<String> names = 
 people.stream()
 	.map(p -> p.getName())
-	.collect(Collectors.toCollection(() -> new TreeSet())) ;
+	.collect(Collectors.toCollection(TreeSet::new)) ;
 ```
 
 **Collecting in a Map**
 
-- Partioning by a predicate:
+- Partitioning by a predicate:
 
 ```java
 List<Person> people = ... ;
@@ -143,8 +143,10 @@ List<Person> people = ... ;
 Map<Integer, Long> peopleByAge = 
 	people.stream()
 	.collect(
-		Collectors.groupingBy(person -> person.getAge()),
-		Collectors.counting()		// the « downstream » collector
+		Collectors.groupingBy(
+			person -> person.getAge(),
+			Collectors.counting()		// the « downstream » collector
+		)
 	) ;
 ```
 
@@ -158,9 +160,12 @@ List<Person> people = ... ;
 Map<Integer, List<String>> namesByAge = 
 	people.stream()
 	.collect(
-		Collectors.groupingBy(person -> person.getAge()),
-		Collectors.mapping(
-			person -> person.getName()
+		Collectors.groupingBy(
+			person -> person.getAge(),
+			Collectors.mapping(
+				person -> person.getName(),
+				Collectors.toList()
+			)
 		)
 	) ;
 ```
@@ -175,10 +180,12 @@ List<Person> people = ... ;
 Map<Integer, TreeSet<String>> namesByAge = 
 	people.stream()
 	.collect(
-		Collectors.groupingBy(person -> person.getAge()),
-		Collectors.mapping(
-			person -> person.getName(), 
-			Collectors.toCollection(() -> TreeSet())
+		Collectors.groupingBy(
+			person -> person.getAge(),
+			Collectors.mapping(
+				person -> person.getName(),
+				Collectors.toCollection(TreeSet::new)
+			)
 		)
 	) ;
 ```
@@ -193,17 +200,20 @@ List<Person> people = ... ;
 TreeMap<Integer, TreeSet<String>> namesByAge = 
 	people.stream()
 	.collect(
-		Collectors.groupingBy(person -> person.getAge()),() -> new TreeMap(), 
-		Collectors.mapping(
-			person -> person.getName(), 
-			Collectors.toCollection(() -> TreeSet())
+		Collectors.groupingBy(
+			person -> person.getAge(),
+			TreeMap::new,
+			Collectors.mapping(
+				person -> person.getName(),
+				Collectors.toCollection(TreeSet::new)
+			)
 		)
 	) ;
 ```
 
-**Collecting in an Immutable Map**
+**Collecting in an Unmodifiable Map**
 
-- Collecting in an immutable Map:
+- Collecting in an unmodifiable Map (the lists inside it can still be changed):
 
 ```java
 List<Person> people = ... ;
@@ -218,4 +228,4 @@ Map<Integer, List<Person>> peopleByAge =
 	) ;
 ```
 
-i.e. you need to use `collectingAndThen` to creat the map once at the end of collecting
+i.e. you need to use `collectingAndThen` to wrap the map once, at the end of collecting

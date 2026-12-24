@@ -34,7 +34,8 @@ public interface Consumer<T> {
 
 ```java
 Consumer<String> printer = s -> System.out.println(s);
-							= System.out::println;
+// or
+Consumer<String> printer2 = System.out::println;
 ```
 
 BiConsumer takes 2 objects and does not return anything
@@ -57,12 +58,13 @@ public interface Supplier<T> {
 
 ```java
 Supplier<Person> personSupplier = () -> new Person();
-								= Person::new;
+// or
+Supplier<Person> personSupplier2 = Person::new;
 ```
 
 ## 3) The Functions
 
-A function takes an object an returns another object
+A function takes an object and returns another object
 
 ```java
 public interface Function<T, R> {
@@ -72,14 +74,15 @@ public interface Function<T, R> {
 
 ```java
 Function<Person, Integer> ageMapper = person -> person.getAge();
-									= Person::getAge;
+// or
+Function<Person, Integer> ageMapper2 = Person::getAge;
 ```
 
-See BiFunction and BiOperator above
+See BiFunction and BinaryOperator in [Method References](../04-method-references/README.md)
 
 ## 4) The Predicates
 
-A predicate takes an object an return a boolean
+A predicate takes an object and returns a boolean
 
 ```java
 public interface Predicate<T> {
@@ -88,23 +91,23 @@ public interface Predicate<T> {
 ```
 
 ```java
-Predicate<Person> ageGT20 = person -> person.getAge() > 20;	//could be used to filter out people less that 20 years old from a list
+Predicate<Person> ageGT20 = person -> person.getAge() > 20;	//could be used to keep only people older than 20
 ```
 
 
 
-## Function Interfaces for Primitive Types
+## Functional Interfaces for Primitive Types
 
 Other functional interfaces have been defined to handle primitive types, for instance: 
 - IntPredicate
 - IntFunction
 - IntToDoubleFunction
-- Etc…
+- Etc.
 
 
 ## Predicate JDK Example 
 
-This shows how predicate was implemented in jdk using Lambda experssions, Default methods, and Static methods
+This is a simplified version of how the JDK `Predicate` uses lambda expressions, default methods and static methods
 
 ```java
 package com.mm.lambda.predicate;
