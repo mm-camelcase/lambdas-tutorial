@@ -1,9 +1,9 @@
 ## Function Interface
-- Note: see [`java.util.function`](https://download.java.net/java/early_access/panama/docs/api/java.base/java/util/function/Function.html) package below for more...
-- The Function Interface is a part of the [`java.util.function`](https://download.java.net/java/early_access/panama/docs/api/java.base/java/util/function/Function.html) package which has been introduced since Java 8, to implement functional programming in Java
+- Note: see the [`java.util.function.Function`](https://docs.oracle.com/javase/8/docs/api/java/util/function/Function.html) API docs for more
+- The Function Interface is a part of the `java.util.function` package which has been introduced since Java 8, to implement functional programming in Java
 - It represents a function which takes in one argument and produces a result.
 
-- Take this lambda expression that argument x and increments it by one...
+- Take this lambda expression that takes an argument x and adds one to it...
 
 ```java
 x -> x + 1
@@ -22,7 +22,7 @@ Function<String,String> concat = x -> x + 1;
 
 ```java
 Integer two = add1.apply(1); //yields 2
-String answer = concat1.apply("0 + 1 = "); //yields "0 + 1 = 1"
+String answer = concat.apply("0 + 1 = "); //yields "0 + 1 = 1"
 ```
 
 - Can also create functions that use methods we have already defined
@@ -36,7 +36,7 @@ public class Utils {
 
 ```java
 Function<Integer,Integer> addone = x -> Utils.add1(x);
-Function<Integer,Integer> concatone = x -> Utils.concat1(x);
+Function<String,String> concatone = x -> Utils.concat1(x);
 
 ```
 

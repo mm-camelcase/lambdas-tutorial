@@ -13,15 +13,15 @@ Person p4 = new Person("David", 28);
 Person p5 = new Person("Erica", 37);
 Person p6 = new Person("Francisco", 18);
 
-List<Person> people = new ArrayList(Arrays.asList(p1, p2, p3, p4, p5, p6));
+List<Person> people = new ArrayList<>(Arrays.asList(p1, p2, p3, p4, p5, p6));
 
 people.removeIf(person -> person.getAge() < 30);
 
 people.replaceAll(person -> new Person(person.getName().toUpperCase(), person.getAge()));
 
 //people.sort(Comparator.comparing(person -> person.getAge()));
-people.sort(Comparator.comparing(Person::getAge)); //sort desc
-people.sort(Comparator.comparing(Person::getAge).reversed()); //sort asc
+people.sort(Comparator.comparing(Person::getAge)); //sort asc
+people.sort(Comparator.comparing(Person::getAge).reversed()); //sort desc
 
 //people.forEach(p -> System.out.println(p));
 people.forEach(System.out::println);
@@ -81,14 +81,13 @@ map1.forEach(
 ## Map, Filter, Reduce Pattern
 
 Here we focus on Reduction because it has some gotchas
-We use a theoretical implementation of Map, Filter, Reduce using jdk7 style factories do demonstrate design issues that needed to be solved
-(see C:\workspace\tutorials\lambda_collections_streams\lambda\src\main\java\com\mm\lambda for code examples)
+We use a theoretical implementation of Map, Filter, Reduce using jdk7 style factories to demonstrate design issues that needed to be solved
 
 Example 
 - **Example** Let us compute the average of the age of people older than 20 (from some list of people objects)
 	- **Map** e.g. `List<Person> → List<Integer>` [get ages]...........same size, different type (maybe...could be different value)
 	- **Filter** e.g. `List<Integer> → List<Integer>` [filter]............smaller size, same types
-	- **Reduce** e.g. `List<Integer> → Integer` [aggregate].............differnt size and type e.g. aggregate fn like sum
+	- **Reduce** e.g. `List<Integer> → Integer` [aggregate].............different size and type e.g. aggregate fn like sum
 
 
 
@@ -97,7 +96,7 @@ Example
 - This algorithm is easily computed in parallel, which makes it fast, however...
 - **NB:** There are restrictions....
 	**1)** The lambda expression passed to reduce must be associative 
-		- In programming languages, the associativity of an operator is a property that determines how operators of the same precedence are grouped in the absence of parentheses
+		- An operation `op` is associative if `op(op(a, b), c)` equals `op(a, op(b, c))`
 	
 ```java
 // Which of the following are associative expressions
@@ -111,8 +110,19 @@ BinaryOperator<Integer> op5 = (i1, i2) -> (i1 + i2)/2;				// no
 Example of non-associative operation with parallel processing simulation...
 
 ```java
+// a simple sequential reduce, used in the examples below
+static int reduce(List<Integer> values, int identity, BinaryOperator<Integer> op) {
+	int result = identity;
+	for (Integer value : values) {
+		result = op.apply(result, value);
+	}
+	return result;
+}
+```
+
+```java
 List<Integer> ints = Arrays.asList(0, 1, 2, 3, 4, 5, 6, 7, 8, 9);
-        
+
 List<Integer> ints1 = Arrays.asList(0, 1, 2, 3, 4);
 List<Integer> ints2 = Arrays.asList(5, 6, 7, 8, 9);
 
@@ -128,8 +138,8 @@ System.out.println("Reduction : " + reduction);				//prints Reduction : 79170683
 System.out.println("Reduction Merged : " + reductionMerged);//prints Reduction : 502703265
 ```
 
-   **2)** Using reduction that has no identity element
-		- Identity – an element that is the initial value of the reduction operation and the default result if the stream is empty
+   **2)** The initial value passed to reduce must be an identity element for the operation
+		- Identity: an element that is the initial value of the reduction operation and the default result if the stream is empty
 
 Example of incorrect identity for operation
 
@@ -138,7 +148,7 @@ List<Integer> ints = Arrays.asList(-1, -2, -3, -4);
         
 BinaryOperator<Integer> op = (i1, i2) -> Integer.max(i1, i2) ;
 
-// int reduction = reduce(ints, 0, op); // wrong, ans would be 1 
+// int reduction = reduce(ints, 0, op); // wrong, the answer would be 0
 int reduction = reduce(ints, Integer.MIN_VALUE, op); // correct -1
 
 System.out.println("Reduction : " + reduction);
@@ -152,24 +162,25 @@ System.out.println("Reduction : " + reduction);
 
 ## Theoretical Design of Map, Filter, Reduce Pattern
 
-Imagine we implemeted using static methods on a factory class called lists
+Imagine we implemented using static methods on a factory class called lists
 
 ```java
 List<Person> people = ... ;
 List<Integer> ages = Lists.map(people, person -> person.getAge());
 List<Integer> agesGT20 = Lists.filter(ages, age -> age > 20);
-int average = Lists.reduce(agesGT20, (a1, a2) -> a1 + a2);
+int sum = Lists.reduce(agesGT20, (a1, a2) -> a1 + a2); // divide by agesGT20.size() for the average
 ```
 
 - 2 List duplications : ages and agesGT20
-- High memory footpring, CPU load!...(imagine millions of records)
+- High memory footprint, CPU load!...(imagine millions of records)
 
 
 We would like to write using this style...
 
 ```java
 List<Person> people = ... ;
-int average = people
+// not real Java: List has no map, filter or average methods
+double average = people
 	.map(p -> p.getAge())
 	.filter(age -> age > 20)
 	.average();
@@ -182,8 +193,9 @@ Solution is **Streams**
 
 ```java
 List<Person> people = ... ;
-int average = people.stream()
-	.map(p -> p.getAge())
+double average = people.stream()
+	.mapToInt(p -> p.getAge())
 	.filter(age -> age > 20)
-	.average();
+	.average()
+	.orElse(0);
 ```

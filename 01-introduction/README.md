@@ -49,7 +49,7 @@ Runnable r = new Runnable() {
 	public void run() {
 		int i = 0;
 		while (i++ < 10) {
-			Sytem.out.println("It works!");
+			System.out.println("It works!");
 		}
 	}
 };
@@ -61,7 +61,7 @@ Becomes...
 Runnable r = () -> {
 	int i = 0;
 	while (i++ < 10) {
-		Sytem.out.println("It works!");
+		System.out.println("It works!");
 	}
 };
 ```

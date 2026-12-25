@@ -17,7 +17,7 @@ Function<Person, Integer> f = Person::getAge ;
 ```
 **example 2**
 
-- Example using BinaryOperator (extends BiFunction but 2 inputs and 1 return ar all same types)
+- Example using BinaryOperator (extends BiFunction, but the 2 inputs and the return value are all the same type)
 
 example of BiFunction and BinaryOperator for background
 ```java
@@ -31,7 +31,7 @@ System.out.println(result); // 5
 // BinaryOperator
 BinaryOperator<Integer> func2 = (x1, x2) -> x1 + x2;
 
-Integer result2 = func.apply(2, 3);
+Integer result2 = func2.apply(2, 3);
 
 System.out.println(result2); // 5
 ```
@@ -40,11 +40,12 @@ actual example...
 
 ```java
 BinaryOperator<Integer> sum = (i1, i2) -> i1 + i2 ;
-							= (i1, i2) -> Integer.sum(i1, i2) ;
+// or
+BinaryOperator<Integer> sum2 = (i1, i2) -> Integer.sum(i1, i2) ;
 ```
 
 i.e. can leverage sum method on Integer to give...
-**NB: can have multiple params ones inputs match**
+**NB: a method reference can take several parameters, as long as the types match**
 
 ```java
 BinaryOperator<Integer> sum = Integer::sum ;
@@ -61,7 +62,7 @@ BinaryOperator<Integer> max = Integer::max ;
 ```
 // Consumer is a "functional interface" that accepts 1 parameter and returns nothing
 Consumer<String> printer = s -> System.out.println(s) ;
-Consumer<String> printer = System.out::println ;
+Consumer<String> printer2 = System.out::println ;
 ```
 
 **example 4**
