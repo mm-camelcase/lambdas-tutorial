@@ -1,6 +1,6 @@
-# Java 8 lambdas and streams: training notes
+# Java 8 lambdas and streams: notes
 
-Notes written while preparing training material. They cover Java 8 features only.
+Notes on lambdas, method references, streams, optionals and collectors. They cover Java 8 features only.
 
 ## Sections
 
