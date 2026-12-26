@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" width="560" height="430" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title id="t">Map of the Java 8 lambdas and streams notes</title>
+<desc id="d">A reading map of the ten sections. Lambdas come first: syntax in sections 01 and 02, functional interfaces in 03 and 05, method references in 04. Streams follow: collections with lambdas in 06, streams basics in 07, streams advanced in 08. The notes end with optionals in section 09 and collectors in section 10.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#b3a99d"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 0 5 10 10z" fill="#b3a99d"/></marker>
+<style>
+.l{font-size:11px;font-weight:600;letter-spacing:1.4px;fill:#b3a99d}
+.t{font-size:16px;font-weight:600;fill:#f4efe8}
+.n{font-size:12.5px;fill:#b3a99d}
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:12.5px;font-weight:600;fill:#ff8a5c}
+.w{font-size:11.5px;font-weight:600;fill:#ff8a5c}
+</style>
+</defs>
+<rect x="1" y="1" width="558" height="428" rx="14" fill="#16130f" stroke="#3a332c" stroke-width="2"/>
+<rect x="20" y="18" width="520" height="138" rx="12" fill="#1c1814" stroke="#4a4037"/>
+<circle cx="42" cy="40" r="4.5" fill="#ff8a5c"/>
+<text class="l" x="54" y="44">LAMBDAS</text>
+<text class="n" x="522" y="44" text-anchor="end">sections 01 to 05</text>
+<rect x="36" y="58" width="153.333" height="82" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="t" x="50" y="84">Syntax</text>
+<text class="n" x="50" y="105">01 Introduction</text>
+<text class="n" x="50" y="123">02 Lambda Syntax</text>
+<rect x="203.333" y="58" width="153.333" height="82" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="t" x="217.333" y="84">Interfaces</text>
+<text class="n" x="217.333" y="105">03 Function</text>
+<text class="n" x="217.333" y="123">05 Functional</text>
+<rect x="370.667" y="58" width="153.333" height="82" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="t" x="384.667" y="84">References</text>
+<text class="n" x="384.667" y="105">04 Method</text>
+<text class="n" x="384.667" y="123">References</text>
+<line x1="280" y1="158" x2="280" y2="182" stroke="#b3a99d" stroke-width="1.5" marker-end="url(#a)"/>
+<text class="w" x="292" y="175">then</text>
+<rect x="20" y="186" width="520" height="138" rx="12" fill="#1c1814" stroke="#4a4037"/>
+<circle cx="42" cy="208" r="4.5" fill="#ff8a5c"/>
+<text class="l" x="54" y="212">STREAMS</text>
+<text class="n" x="522" y="212" text-anchor="end">sections 06 to 08</text>
+<rect x="36" y="226" width="153.333" height="82" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="t" x="50" y="252">Collections</text>
+<text class="n" x="50" y="273">06 Collections</text>
+<text class="n" x="50" y="291">with Lambdas</text>
+<line x1="191.333" y1="267" x2="199.333" y2="267" stroke="#b3a99d" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="203.333" y="226" width="153.333" height="82" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="t" x="217.333" y="252">Basics</text>
+<text class="n" x="217.333" y="273">07 Streams</text>
+<text class="n" x="217.333" y="291">Basics</text>
+<line x1="358.667" y1="267" x2="366.667" y2="267" stroke="#b3a99d" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="370.667" y="226" width="153.333" height="82" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="t" x="384.667" y="252">Advanced</text>
+<text class="n" x="384.667" y="273">08 Streams</text>
+<text class="n" x="384.667" y="291">Advanced</text>
+<line x1="280" y1="326" x2="280" y2="350" stroke="#b3a99d" stroke-width="1.5" marker-end="url(#a)"/>
+<text class="w" x="292" y="343">then</text>
+<rect x="20" y="354" width="253" height="58" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="l" x="34" y="376">SECTION 09</text>
+<text class="t" x="34" y="399">Optionals</text>
+<rect x="287" y="354" width="253" height="58" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="l" x="301" y="376">SECTION 10</text>
+<text class="t" x="301" y="399">Collectors</text>
+</svg>
