@@ -1,15 +1,21 @@
-# Java 8 lambdas and streams: notes
+<h1 align="center">Java 8 lambdas and streams: notes</h1>
 
-Notes on lambdas, method references, streams, optionals and collectors, in ten sections with short Java samples. They cover Java 8 features only.
+<p align="center">
+  <strong>Ten sections of notes, with short Java samples.</strong><br>
+  Lambdas, method references, streams, optionals and collectors. They cover Java 8 features only.
+</p>
 
-| | |
-| --- | --- |
-| **Status** | Notes. Nothing compiles the samples. See [Limits](#limits). |
-| **Stack** | Markdown, with Java 8 samples |
-| **Run it** | Nothing to run. These are notes. |
-| **Check it** | `git diff --check`. There is no build and no test. |
-| **For agents** | [`AGENTS.md`](AGENTS.md) |
-| **Licence** | No licence file. |
+<p align="center">
+  <img alt="Java" src="https://img.shields.io/badge/Java-orange?logo=openjdk&logoColor=white">
+  <img alt="Markdown" src="https://img.shields.io/badge/Markdown-555555?logo=markdown&logoColor=white">
+</p>
+
+<p align="center">
+  <a href="#what-it-shows">What it shows</a> ·
+  <a href="#sections">Sections</a> ·
+  <a href="#limits">Limits</a> ·
+  <a href="AGENTS.md">For agents</a>
+</p>
 
 <p align="center">
   <picture>
@@ -17,6 +23,10 @@ Notes on lambdas, method references, streams, optionals and collectors, in ten s
     <img src="docs/readme/overview-light.svg" width="560" alt="Diagram: A reading map of the ten sections. Lambdas come first: syntax in sections 01 and 02, functional interfaces in 03 and 05, method references in 04. Streams follow: collections with lambdas in 06, streams basics in 07, streams advanced in 08. The notes end with optionals in section 09 and collectors in section 10.">
   </picture>
 </p>
+
+**Status:** notes. There is nothing to run, and nothing compiles the samples. See [Limits](#limits).
+
+**Stack:** Markdown, with Java 8 samples.
 
 ## What it shows
 
@@ -41,6 +51,7 @@ Notes on lambdas, method references, streams, optionals and collectors, in ten s
 
 - The notes cover Java 8 only.
 - The samples are fragments in the notes. There is no project to build, and nothing compiles them.
+- There is no licence file.
 
 ## Work on it
 
