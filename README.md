@@ -24,7 +24,7 @@
   </picture>
 </p>
 
-**Status:** notes. There is nothing to run, and nothing compiles the samples. See [Limits](#limits).
+**Status:** notes. There is nothing to run, and most samples are only parsed, not compiled. See [Limits](#limits).
 
 **Stack:** Markdown, with Java 8 samples.
 
@@ -50,15 +50,15 @@
 ## Limits
 
 - The notes cover Java 8 only.
-- The samples are fragments in the notes. There is no project to build, and nothing compiles them.
+- Most samples are fragments. There is no project to build, and a fragment is only parsed, not compiled.
 - There is no licence file.
 
 ## Work on it
 
 ```bash
-git diff --check
+make check
 ```
 
-There is no build and no test, so this is the only check. Read each page you changed in a Markdown preview as well.
+It compiles or parses the `java` blocks and runs `git diff --check`. It needs Python 3 and a JDK. Read each page you changed in a Markdown preview as well.
 
 Coding agents: read [`AGENTS.md`](AGENTS.md) first. It has the check and the rules for these notes.
