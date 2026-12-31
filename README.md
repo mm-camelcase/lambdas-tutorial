@@ -13,7 +13,7 @@
 <p align="center">
   <a href="#what-it-shows">What it shows</a> ·
   <a href="#sections">Sections</a> ·
-  <a href="#limits">Limits</a> ·
+  <a href="#scope">Scope</a> ·
   <a href="AGENTS.md">For agents</a>
 </p>
 
@@ -24,7 +24,7 @@
   </picture>
 </p>
 
-**Status:** notes. There is nothing to run, and most samples are only parsed, not compiled. See [Limits](#limits).
+**Status:** notes. Ten sections on Java 8 lambdas and streams, each with short samples.
 
 **Stack:** Markdown, with Java 8 samples.
 
@@ -47,11 +47,11 @@
 - [09. Optionals](09-optionals/README.md)
 - [10. Collectors](10-collectors/README.md)
 
-## Limits
+## Scope
 
-- The notes cover Java 8 only.
-- Most samples are fragments. There is no project to build, and a fragment is only parsed, not compiled.
-- There is no licence file.
+- **Java 8.** The notes cover what that release added: lambdas, method references, streams, optionals and collectors.
+- **Ten sections**, from a first lambda to collectors.
+- **Samples to read beside the notes.** Most are fragments. `make check` compiles or parses each one.
 
 ## Work on it
 
